@@ -1,0 +1,132 @@
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #222;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8b0000, #e60000);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin: 0 0 10px;
+        }
+
+        header p {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-left: 6px solid #b30000;
+        }
+
+        .card h2 {
+            color: #b30000;
+            border-bottom: 2px solid #b30000;
+            padding-bottom: 8px;
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 12px;
+            font-size: 18px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #b30000;
+        }
+
+        .song-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 5px;
+            color: #222;
+        }
+
+        .artist {
+            text-align: center;
+            color: #b30000;
+            margin-top: 0;
+        }
+
+        .lyrics {
+            background-color: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 25px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .lyrics h3 {
+            color: #b30000;
+            margin-top: 0;
+        }
+
+        .lyrics p {
+            margin-bottom: 25px;
+        }
+
+        .chorus {
+            background-color: #ffe6e6;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #b30000;
+            border-radius: 8px;
+        }
+
+        .chorus h3 {
+            margin-top: 0;
+        }
+
+        hr {
+            border: 0;
+            border-top: 2px solid #b30000;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .student-info {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .song-title {
+                font-size: 32px;
+            }
+
+            .lyrics {
+                font-size: 16px;
+            }
+        }
+    
+
+.back-link { color: #b30000; font-weight: bold; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }

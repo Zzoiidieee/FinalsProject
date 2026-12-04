@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cliven Karl Fontanilla | Home Page</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../../index.html" title="Back to My Personal Website">CKF</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="../../index.html" class="nav-link" title="Back to My Personal Website">&larr; Home</a></li>
+        <li><a href="../../activities.html" class="nav-link" title="Back to Activities">&larr; Activities</a></li>
+        <li><a href="../activity_mywebpage/activity_mywebpage.html#info" class="nav-link" title="Open Activity 1: Student Information">Student Info #1</a></li>
+        <li><a href="../activity_mywebpage/activity_mywebpage.html#lyrics" class="nav-link" title="Open Activity 2: Song Lyrics">Song Lyrics #2</a></li>
+        <li><a href="#home" class="nav-link is-active" data-target="home" title="Open Activity 3: Home Page">Home Page #3</a></li>
+        <li><a href="#poem" class="nav-link" data-target="poem" title="Open Activity 4: I am a Poem">I am a Poem #4</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="home" class="section">
+      <div class="section-head">
+        <span class="kicker">Welcome</span>
+        <h2 class="section-title">Home Page</h2>
+      </div>
+
+      <div class="home-wrap">
+        <div class="monogram">
+          <div class="ring">
+            <span>CKF</span>
+            <img src="../../images/icon.png" onerror="this.style.display='none'" alt="Profile picture of Cliven Karl Fontanilla" width="210" referrerpolicy="no-referrer" onerror="this.remove()">
+          </div>
+        </div>
+
+        <div class="intro">
+          <h3>Hello, I am Cliven Karl Fontanilla.</h3>
+          <p>Welcome to my personal home page. I am a student of UCOS 1-2 who enjoys music, design, and building websites one tag at a time.</p>
+        </div>
+
+        <div class="block">
+          <span class="kicker">Skills</span>
+          <ul class="skills">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Web Design</li>
+            <li>Multimedia</li>
+            <li>Python</li>
+            <li>Lua</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <span class="kicker">About Me</span>
+          <p class="bio js-bio"></p>
+        </div>
+
+        <div class="block">
+          <span class="kicker">Activities</span>
+          <div class="act-links">
+            <a href="../activity_mywebpage/activity_mywebpage.html#info" title="Open Student Information"><small>#1</small>Student Information</a>
+            <a href="../activity_mywebpage/activity_mywebpage.html#lyrics" title="Open Song Lyrics"><small>#2</small>Song Lyrics</a>
+            <a href="#home" data-target="home" title="You are here"><small>#3</small>Home Page</a>
+            <a href="#poem" data-target="poem" title="Read my poem"><small>#4</small>I am a Poem</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="poem" class="section">
+      <div class="poem-card">
+        <h2 class="poem-title">I am a Poem</h2>
+        <p class="poem-sub">C &middot; L &middot; I &middot; V &middot; E &middot; N</p>
+        <div class="js-poem-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Cliven Karl G. Fontanilla &middot; UCOS 1-2 &middot; Introduction to Computing</footer>
+
+  <script>
+    const $  = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const POEM = [
+      { letter: 'C', word: 'Creative',    rest: 'in everything I build',   image: 'images/creative.jfif',   icon: '🎨' },
+      { letter: 'L', word: 'Learning',    rest: 'something new every day', image: 'images/LEARNING.jpg',    icon: '📚' },
+      { letter: 'I', word: 'Imagination', rest: 'that fuels my ideas',     image: 'images/imagination.jfif', icon: '💡' },
+      { letter: 'V', word: 'Valuing',     rest: 'hard work and honesty',   image: 'images/valuing.jpg',    icon: '🏆' },
+      { letter: 'E', word: 'Eager',       rest: 'to grow as a developer',  image: 'images/eager.jfif',      icon: '🚀' },
+      { letter: 'N', word: 'Never',       rest: 'giving up on my goals',   image: 'images/goal.jfif',        icon: '🎯' }
+    ];
+
+    const ABOUT_TEXT =
+`I am Cliven Karl G. Fontanilla, a BS Computer Science student from UCOS 1-2.
+
+I love listening to music, exploring new tools, and turning ideas into clean, creative webpages. Outside of class, I enjoy building Roblox games, writing Python automation scripts, and experimenting with exploit scripts.
+
+I am also interested in studying artificial intelligence, and I am always looking for new things to learn and new projects to build.`;
+
+    function typeWriter(el, text, speed = 18) {
+      return new Promise(resolve => {
+        if (!el) return resolve();
+        if (reduceMotion) { el.textContent = text; return resolve(); }
+        el.textContent = '';
+        el.classList.add('is-typing');
+        let i = 0;
+        (function step() {
+          if (i < text.length) {
+            el.textContent += text.charAt(i++);
+            setTimeout(step, speed);
+          } else {
+            el.classList.remove('is-typing');
+            resolve();
+          }
+        })();
+      });
+    }
+
+    (function buildPoem() {
+      const list = $('.js-poem-list');
+      const frag = document.createDocumentFragment();
+
+      POEM.forEach(p => {
+        const row = document.createElement('div');
+        row.className = 'poem-line';
+        row.innerHTML = `
+          <div class="poem-letter">${p.letter}</div>
+          <div class="poem-text"><b>${p.word}</b> ${p.rest}</div>
+          <div class="poem-img"><span>${p.icon}</span><img src="${p.image}" alt="${p.word}" loading="lazy" onerror="this.style.display='none'"></div>
+        `;
+        frag.appendChild(row);
+      });
+
+      list.appendChild(frag);
+    })();
+
+    (function initPage() {
+      const nav   = $('#nav');
+      const links = $$('.nav-link[data-target]');
+      const bioEl = $('.js-bio');
+
+      typeWriter(bioEl, ABOUT_TEXT, 18);
+
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          nav.classList.toggle('is-scrolled', window.scrollY > 24);
+          ticking = false;
+        });
+      }, { passive: true });
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          links.forEach(l => l.classList.toggle('is-active', l.dataset.target === entry.target.id));
+        });
+      }, { rootMargin: '-40% 0px -50% 0px' });
+
+      $$('.section').forEach(s => observer.observe(s));
+
+      $$('[data-target]').forEach(el => {
+        el.addEventListener('click', e => {
+          e.preventDefault();
+          const target = $('#' + el.dataset.target);
+          if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

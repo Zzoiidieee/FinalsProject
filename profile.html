@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cliven Karl Fontanilla | Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Orbitron:wght@400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html">CKF</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="profile.html" class="nav-link is-active">Profile</a></li>
+        <li><a href="activities.html" class="nav-link">Activities</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-head">
+      <span class="kicker">Get to know me</span>
+      <h2 class="section-title">My Profile</h2>
+    </div>
+
+    <div class="profile-grid">
+      <!-- Left Column -->
+      <div>
+        <div class="block">
+          <span class="kicker">About Me</span>
+          <p style="margin-bottom: 10px;"><strong>School Year:</strong> 1st Year, BS Computer Science</p>
+          <p style="margin-bottom: 10px;"><strong>Section:</strong> UCOS 1-2</p>
+          <p style="margin-bottom: 15px;"><strong>School:</strong> Emilio Aguinaldo College &ndash; Cavite</p>
+          <p class="quote">"Be yourself; everyone else is already taken." <br>— Oscar Wilde</p>
+        </div>
+
+        <!-- VIDEO CAROUSEL -->
+        <div class="block">
+          <h3 class="media-title">🎬 My Videos</h3>
+          <div class="vid-carousel">
+            <button class="car-btn prev" aria-label="Previous video">&#8249;</button>
+            <div class="vid-stage">
+              <figure class="vid-slide is-active">
+                <video controls preload="metadata">
+                  <source src="media/video/my-video.mp4" type="video/mp4">
+                </video>
+                <figcaption>Video 1: My Video</figcaption>
+              </figure>
+              <figure class="vid-slide">
+                <video controls preload="metadata">
+                  <source src="media/video/my-video2.mp4" type="video/mp4">
+                </video>
+                <figcaption>Video 2: My Second Video</figcaption>
+              </figure>
+            </div>
+            <button class="car-btn next" aria-label="Next video">&#8250;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <div class="block">
+          <h3 class="media-title">🎵 My Favorite Music</h3>
+          <div class="music-item">
+            <span>FE!N - Travis Scott</span>
+            <audio controls><source src="media/audio/fein.mp3" type="audio/mpeg"></audio>
+          </div>
+          <div class="music-item">
+            <span>Alam Mo Ba Gurl - Hev Abi</span>
+            <audio controls><source src="media/audio/hev.mp3" type="audio/mpeg"></audio>
+          </div>
+          <div class="music-item">
+            <span>SAD! - XXXTENTACION</span>
+            <audio controls><source src="media/audio/sad.mp3" type="audio/mpeg"></audio>
+          </div>
+          <div class="music-item">
+            <span>Redrum - 21 Savage</span>
+            <audio controls><source src="media/audio/redrum.mp3" type="audio/mpeg"></audio>
+          </div>
+          <div class="music-item">
+            <span>Ang Huling El Bimbo - Eraserheads</span>
+            <audio controls><source src="media/audio/elbimbo.mp3" type="audio/mpeg"></audio>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO ALBUM COVERFLOW (full width) -->
+    <div class="block album-block">
+      <h3 class="media-title">📸 Photo Album</h3>
+      <div class="coverflow">
+        <button class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+        <div class="cf-stage">
+          <img class="cf-item" src="images/album/photo1.jfif" alt="Photo 1">
+          <img class="cf-item" src="images/album/photo2.jfif" alt="Photo 2">
+          <img class="cf-item" src="images/album/photo3.jfif" alt="Photo 3">
+          <img class="cf-item" src="images/album/photo4.png" alt="Photo 4">
+          <img class="cf-item" src="images/album/photo5.jfif" alt="Photo 5">
+          <img class="cf-item" src="images/album/photo6.jfif" alt="Photo 6">
+        </div>
+        <button class="car-btn next" aria-label="Next photo">&#8250;</button>
+      </div>
+      <div class="cf-dots"></div>
+    </div>
+  </main>
+
+  <footer>Cliven Karl G. Fontanilla &middot; UCOS 1-2 &middot; Introduction to Computing</footer>
+
+  <script>
+    // ---------- VIDEO CAROUSEL ----------
+    document.querySelectorAll('.vid-carousel').forEach(function (car) {
+      var slides = car.querySelectorAll('.vid-slide');
+      var i = 0;
+      function go(n) {
+        slides[i].querySelector('video').pause();          // stop current video
+        slides[i].classList.remove('is-active');
+        i = (n + slides.length) % slides.length;            // loop around
+        slides[i].classList.add('is-active');
+      }
+      car.querySelector('.prev').addEventListener('click', function () { go(i - 1); });
+      car.querySelector('.next').addEventListener('click', function () { go(i + 1); });
+    });
+
+    // ---------- PHOTO COVERFLOW ----------
+    (function () {
+      var cf = document.querySelector('.coverflow');
+      if (!cf) return;
+      var items = cf.querySelectorAll('.cf-item');
+      var dotsBox = document.querySelector('.cf-dots');
+      var n = items.length;
+      var i = 0;
+
+      // make dots
+      for (var k = 0; k < n; k++) {
+        var dot = document.createElement('button');
+        dot.className = 'cf-dot';
+        dot.setAttribute('aria-label', 'Go to photo ' + (k + 1));
+        dot.addEventListener('click', (function (k) { return function () { go(k); }; })(k));
+        dotsBox.appendChild(dot);
+      }
+      var dots = dotsBox.querySelectorAll('.cf-dot');
+
+      function render() {
+        items.forEach(function (img, k) {
+          var d = (k - i + n) % n;
+          img.classList.remove('is-center', 'is-prev', 'is-next');
+          if (d === 0) img.classList.add('is-center');
+          else if (d === 1) img.classList.add('is-next');
+          else if (d === n - 1) img.classList.add('is-prev');
+        });
+        dots.forEach(function (dot, k) { dot.classList.toggle('is-active', k === i); });
+      }
+      function go(k) { i = (k + n) % n; render(); }
+
+      cf.querySelector('.prev').addEventListener('click', function () { go(i - 1); });
+      cf.querySelector('.next').addEventListener('click', function () { go(i + 1); });
+
+      // click side photo to move to it
+      items.forEach(function (img, k) {
+        img.addEventListener('click', function () { if (k !== i) go(k); });
+      });
+
+      // swipe on phone
+      var startX = null;
+      var stage = cf.querySelector('.cf-stage');
+      stage.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1);
+        startX = null;
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
